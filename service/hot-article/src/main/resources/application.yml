@@ -1,0 +1,23 @@
+server.port: 9004
+spring:
+  application:
+    name: kuke-board-hot-article-service
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+  kafka:
+    bootstrap-servers: localhost:9092
+    # Consumer는 Consumer 그룹을 통해서 각 목적별로 병렬로 처리한다.
+    # key랑 value를 카프카에 전달할 때 디시리얼라이즈를할수있어야함.(역직렬화)
+    consumer:
+      group-id: kuke-board-hot-article-service
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      enable-auto-commit: false
+# 인기글 서비스에서는 인기글 조회할 때 게시글 원본 정보가 필요함.
+# 게시글 서비스를 호출해야하는데 그 설정도 아래에 추가.
+# ArticleClient.java에서 쓰임
+endpoints:
+  kuke-board-article-service:
+    url: http://127.0.0.1:9000
